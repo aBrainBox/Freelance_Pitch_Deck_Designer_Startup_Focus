@@ -671,9 +671,31 @@ a:hover {
   margin-left: 0;
 }
 
+[dir="rtl"] .border-start {
+  border-left: none !important;
+  border-right: 1px solid currentColor !important;
+}
+
 [dir="rtl"] .navbar-brand,
 [dir="rtl"] .footer-brand {
   flex-direction: row-reverse !important;
+}
+
+html[dir="rtl"] .navbar-brand i,
+body[dir="rtl"] .navbar-brand i,
+[dir="rtl"] .navbar-brand i {
+  order: 2;
+  margin-right: 0 !important;
+  margin-left: 0.5rem !important;
+}
+
+[dir="rtl"] .accordion-button {
+  text-align: right;
+}
+
+[dir="rtl"] .accordion-button::after {
+  margin-right: auto !important;
+  margin-left: 0 !important;
 }
 
 /* Back to Top Button */

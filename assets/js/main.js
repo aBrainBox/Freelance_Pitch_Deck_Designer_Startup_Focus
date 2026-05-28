@@ -70,12 +70,15 @@ document.addEventListener('DOMContentLoaded', () => {
         const savedRtl = localStorage.getItem('rtl') === 'true';
         if (savedRtl) {
             htmlElement.setAttribute('dir', 'rtl');
+            document.body.setAttribute('dir', 'rtl');
         }
 
         rtlToggleBtn.addEventListener('click', () => {
             const isRtl = htmlElement.getAttribute('dir') === 'rtl';
             const nextRtl = !isRtl;
-            htmlElement.setAttribute('dir', nextRtl ? 'rtl' : 'ltr');
+            const direction = nextRtl ? 'rtl' : 'ltr';
+            htmlElement.setAttribute('dir', direction);
+            document.body.setAttribute('dir', direction);
             localStorage.setItem('rtl', nextRtl);
         });
     }
